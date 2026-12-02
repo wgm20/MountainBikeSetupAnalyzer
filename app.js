@@ -1,5 +1,5 @@
-import { equivalentSpring, linearFit, normalisedReach, readSetups, suspension } from './model.js';
-import { renderChart, renderLegend } from './chart.js';
+import { equivalentSpring, linearFit, normalisedReach, readSetups, suspension } from './model.js?v=20261202';
+import { renderChart, renderLegend } from './chart.js?v=20261202';
 
 const byId = id => document.getElementById(id);
 const form = byId('setup');
@@ -355,7 +355,7 @@ new ResizeObserver(([entry]) => {
 }).observe(byId('plot'));
 
 for (const [mode, file] of Object.entries({ coil: './Data.csv', reach: './Data_Reach.csv' })) {
-  fetch(file)
+  fetch(`${file}?v=20261202`)
     .then(response => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.text();
