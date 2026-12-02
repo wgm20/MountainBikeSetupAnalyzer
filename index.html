@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111510">
+  <meta name="description" content="Compare your mountain bike coil spring and frame reach with real enduro and downhill setups.">
+  <title>MTB Setup Analyzer — Coil spring &amp; frame reach</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23d7fa6d'/%3E%3Cpath d='m8 34 11-16 7 10 6-14 8 20z' fill='%23111510'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#analyzer">Skip to analyzer</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="./" aria-label="MTB Setup Analyzer home"><span class="mark" aria-hidden="true"></span><span>MTB Setup Analyzer</span></a>
+      <nav aria-label="Site">
+        <a href="#method">Methodology</a>
+        <a class="source-link" href="https://github.com/wgm20/MountainBikeSetupAnalyzer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ENDURO &amp; DOWNHILL</p>
+        <h1 id="page-title">MTB Setup<br class="desktop-break"> Analyzer<span>.</span></h1>
+        <p>Compare your coil spring and frame reach with real rider setups.</p>
+      </div>
+    </section>
+    <noscript><p class="alert">Enable JavaScript to use the analyzer.</p></noscript>
+    <section class="workspace" aria-label="Setup analyzer" id="analyzer">
+      <div class="workspace-head">
+        <fieldset class="mode-control">
+          <legend class="sr-only">Analyzer mode</legend>
+          <label><input type="radio" name="mode" value="coil" checked><span>Coil spring</span></label>
+          <label><input type="radio" name="mode" value="reach"><span>Frame reach</span></label>
+        </fieldset>
+        <div class="workspace-actions">
+          <button class="text-button" id="reset" type="button">Reset</button>
+          <button class="button" id="share" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 13a4 4 0 0 0 5.66 0l4-4A4 4 0 0 0 14 3.34l-2 2M14 11a4 4 0 0 0-5.66 0l-4 4A4 4 0 0 0 10 20.66l2-2" stroke-linecap="round"/></svg>
+            Copy setup link
+          </button>
+        </div>
+      </div>
+      <div class="work-grid">
+        <form class="panel setup" id="setup" novalidate>
+          <div class="panel-head"><h2>Your setup</h2><p id="setup-description">Enter your rider and rear suspension details.</p></div>
+          <div id="coil-fields" class="fields">
+            <label>Rider weight<span class="input-unit"><input name="weight" type="number" inputmode="decimal" min="20" max="200" step="any" value="78" required><span aria-hidden="true">kg</span></span></label>
+            <label>Bike weight<span class="input-unit"><input name="bikeWeight" type="number" inputmode="decimal" min="5" max="45" step="any" value="17" required><span aria-hidden="true">kg</span></span></label>
+            <label>Rear wheel travel<span class="input-unit"><input name="travel" type="number" inputmode="decimal" min="100" max="250" step="any" value="160" required><span aria-hidden="true">mm</span></span></label>
+            <label>Shock stroke<span class="input-unit"><input name="stroke" type="number" inputmode="decimal" min="20" max="100" step="any" value="65" required><span aria-hidden="true">mm</span></span></label>
+            <label class="wide">Coil spring rate<span class="input-unit"><input name="spring" type="number" inputmode="decimal" min="200" max="1200" step="any" value="434" required><span aria-hidden="true">lb/in</span></span></label>
+          </div>
+          <div id="reach-fields" class="fields" hidden>
+            <label>Rider height<span class="input-unit"><input name="height" type="number" inputmode="decimal" min="110" max="210" step="any" value="181" required><span aria-hidden="true">cm</span></span></label>
+            <label>Frame reach<span class="input-unit"><input name="reach" type="number" inputmode="decimal" min="300" max="600" step="any" value="480" required><span aria-hidden="true">mm</span></span></label>
+          </div>
+          <p id="input-error" class="field-error" role="status" hidden></p>
+          <div class="reference-fields">
+            <h3>Reference filters</h3>
+            <div class="fields">
+              <label>Discipline<select name="discipline"><option value="All">All disciplines</option><option value="Enduro">Enduro</option><option value="DH">Downhill</option></select></label>
+              <label>Min. rider speed<select name="minimum" id="minimum"><option value="1">Any speed</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option value="10">10 · Pro</option></select></label>
+            </div>
+            <details class="setup-options">
+              <summary>Setup label and speed</summary>
+              <div class="fields">
+                <label>Setup label<input name="name" type="text" maxlength="48" placeholder="Your setup"></label>
+                <label>Rider speed<select name="speed"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option value="10">10 · Pro</option></select></label>
+              </div>
+            </details>
+          </div>
+        </form>
+        <div class="results">
+          <div class="metrics" id="metrics" aria-label="Setup figures"></div>
+          <section class="panel chart-card" aria-labelledby="chart-title">
+            <div class="chart-head">
+              <div><h2 id="chart-title">Coil spring rate</h2><p id="chart-description">Reference spring rates adjusted to your weight and leverage.</p></div>
+              <label class="chart-select"><span class="sr-only">Chart metric</span><select id="chart-select"><option value="spring">Spring rate</option><option value="drop">Bottom-out model</option></select></label>
+            </div>
+            <p class="alert" id="load-error" hidden></p>
+            <div class="plot" id="plot">
+              <svg id="chart" role="group" aria-label="Interactive comparison chart" aria-describedby="chart-description chart-instructions"></svg>
+              <div id="tooltip" class="tooltip" role="status" hidden></div>
+            </div>
+            <p class="sr-only" id="chart-instructions">Tab to a chart point to read its values. Use the arrow keys to move between points. The table below contains all reference values.</p>
+            <div class="chart-foot">
+              <div id="legend" class="legend" aria-label="Chart legend"></div>
+              <span id="reference-count" class="reference-count">Loading reference setups…</span>
+            </div>
+            <p class="chart-note" id="chart-note"></p>
+          </section>
+          <details class="panel reference-table">
+            <summary>Reference setups <span id="table-count"></span></summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Reference setup data table"><table id="data-table"></table></div>
+          </details>
+        </div>
+      </div>
+      <p class="sr-only" id="status" role="status"></p>
+      <div id="share-notice" class="toast" hidden></div>
+      <div id="share-fallback" class="share-fallback panel" hidden>
+        <label for="share-url">Copy this setup link</label><input id="share-url" readonly>
+      </div>
+    </section>
+    <details class="panel methodology" id="method">
+      <summary>How the comparisons work</summary>
+      <div class="method-grid">
+        <div><h3>Coil spring rate</h3><p>Wheel rate is the coil rate divided by the square of the average leverage ratio (wheel travel ÷ shock stroke). Reference wheel rates are scaled by sprung mass and converted back to a coil rate for your leverage ratio. Reference bikes are modelled at 17 kg, with 75% of bike mass counted as sprung.</p></div>
+        <div><h3>Bottom-out model</h3><p>The original “huck height” calculation converts the energy stored in a linear spring at full stroke into an equivalent fall height, using 55% of sprung mass on the rear wheel. Use it to compare setups in this model. Linkage progression, damping, sag and landing geometry affect actual bottom-out behaviour.</p></div>
+        <div><h3>Frame reach</h3><p>Raw reach shows the recorded measurements. Normalised reach scales each reference by your height divided by that rider’s height. Fit also depends on factors such as stack, arm length and riding style.</p></div>
+        <div><h3>Reference data</h3><p>Each point is one recorded setup from the original dataset. Larger points indicate higher speed ratings on the original 1–10 scale. The dashed line is a linear fit to the visible reference setups. Use the comparison as a starting point for your own setup.</p></div>
+      </div>
+    </details>
+  </main>
+  <footer class="shell site-footer">
+    <span>Original prototype by Rowland Jowett.</span>
+    <div><a href="https://github.com/wgm20/MountainBikeSetupAnalyzer">Source &amp; data</a><a href="https://theairambulanceservice.org.uk/">Support The Air Ambulance Service</a></div>
+  </footer>
+</body>
+</html>
