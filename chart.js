@@ -1,6 +1,10 @@
 const SVG = 'http://www.w3.org/2000/svg';
 const COLOURS = { Enduro: 'var(--enduro)', DH: 'var(--downhill)', user: 'var(--lime)', fit: 'var(--fit)' };
 
+export function pinkbikeArticle(url) {
+  return url?.startsWith('https://www.pinkbike.com/') ? url : '';
+}
+
 function node(tag, attributes, text) {
   const element = document.createElementNS(SVG, tag);
   for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -75,10 +79,13 @@ export function renderChart(svg, tooltip, view) {
     const x = xPos(point.x);
     const y = yPos(point.y);
     const own = point === user;
+    const article = pinkbikeArticle(point.source);
+    const activation = article ? '. Opens Pinkbike in a new tab' : '';
     const radius = own ? 8 : 2 + point.speed * (compact ? .24 : .33);
-    const group = node('g', {
+    const group = node(article ? 'a' : 'g', {
       class: 'chart-point', transform: `translate(${x} ${y})`, tabindex: index ? -1 : 0,
-      'aria-label': `${point.name}. ${point.detail}`, role: 'button',
+      'aria-label': `${point.name}. ${point.detail}${activation}`,
+      ...(article ? { href: article, target: '_blank', rel: 'noopener noreferrer' } : { role: 'button' }),
     });
     const style = { fill: COLOURS[point.discipline] ?? COLOURS.Enduro, 'fill-opacity': .76, stroke: '#182017' };
     const halfSide = radius * .86;
@@ -98,6 +105,12 @@ export function renderChart(svg, tooltip, view) {
       name.textContent = point.name;
       detail.textContent = point.detail;
       tooltip.replaceChildren(name, detail);
+      if (article) {
+        const action = document.createElement('span');
+        action.className = 'tooltip-source';
+        action.textContent = 'Open Pinkbike article';
+        tooltip.append(action);
+      }
       tooltip.hidden = false;
       tooltip.style.left = `${Math.max(0, Math.min(width - tooltip.offsetWidth, x + 12))}px`;
       tooltip.style.top = `${Math.max(0, y - tooltip.offsetHeight - 7)}px`;
@@ -112,7 +125,7 @@ export function renderChart(svg, tooltip, view) {
     });
     group.addEventListener('keydown', event => {
       if (event.key === 'Escape') tooltip.hidden = true;
-      if (event.key === 'Enter' || event.key === ' ') {
+      if (!article && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         show();
       }

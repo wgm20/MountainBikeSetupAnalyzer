@@ -7,8 +7,8 @@
   <meta name="description" content="Compare your mountain bike coil spring and frame reach with real enduro and downhill setups.">
   <title>MTB Setup Analyzer — Coil spring &amp; frame reach</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23d7fa6d'/%3E%3Cpath d='m8 34 11-16 7 10 6-14 8 20z' fill='%23111510'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./styles.css?v=20261202">
-  <script type="module" src="./app.js?v=20261202-2"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261202-3">
+  <script type="module" src="./app.js?v=20261202-3"></script>
 </head>
 <body>
   <a class="skip" href="#analyzer">Skip to analyzer</a>
@@ -87,11 +87,12 @@
               <svg id="chart" role="group" aria-label="Interactive comparison chart" aria-describedby="chart-description chart-instructions"></svg>
               <div id="tooltip" class="tooltip" role="status" hidden></div>
             </div>
-            <p class="sr-only" id="chart-instructions">Tab to a chart point to read its values. Use the arrow keys to move between points. The table below contains all reference values.</p>
+            <p class="sr-only" id="chart-instructions">Tab to a chart point to read its values. Use the arrow keys to move between points. Press Enter on a linked point to open its Pinkbike article.</p>
             <div class="chart-foot">
               <div id="legend" class="legend" aria-label="Chart legend"></div>
               <span id="reference-count" class="reference-count">Loading reference setups…</span>
             </div>
+            <p id="chart-source-hint" class="chart-source-hint" hidden>Open Pinkbike articles from linked points or the reference table.</p>
             <p class="chart-note" id="chart-note"></p>
           </section>
           <details class="panel reference-table">

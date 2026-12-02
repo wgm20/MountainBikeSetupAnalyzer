@@ -129,6 +129,7 @@ select {
 }
 .tooltip strong, .tooltip span { display: block; }
 .tooltip span { color: var(--muted); }
+.tooltip .tooltip-source { color: var(--lime); margin-top: 3px; }
 .chart-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 5px; }
 .legend { display: flex; flex-wrap: wrap; gap: 5px 14px; }
 .legend span { align-items: center; display: inline-flex; gap: 6px; }
@@ -136,7 +137,8 @@ select {
 .legend i.fit { border-top: 2px dashed currentColor; height: 0; width: 15px; border-radius: 0; }
 .legend i.user { border-radius: 1px; rotate: 45deg; }
 .legend i.DH { border-radius: 1px; }
-.legend, .reference-count, .chart-note { color: var(--muted); font-size: .8125rem; }
+.legend, .reference-count, .chart-note, .chart-source-hint { color: var(--muted); font-size: .8125rem; }
+.chart-source-hint { margin: 6px 0 0; }
 .chart-note { border-top: 1px solid var(--line); padding-top: 9px; margin: 10px 0 0; }
 .reference-table > summary, .methodology > summary { padding: 12px 17px; font-weight: 670; }
 summary::marker { color: var(--faint); }

@@ -1,5 +1,5 @@
 import { equivalentSpring, linearFit, readSetups, suspension } from './model.js?v=20261202-2';
-import { renderChart, renderLegend } from './chart.js?v=20261202';
+import { pinkbikeArticle, renderChart, renderLegend } from './chart.js?v=20261202-3';
 
 const byId = id => document.getElementById(id);
 const form = byId('setup');
@@ -112,7 +112,7 @@ function renderMetrics(items) {
 
 function renderSources(cell, point) {
   cell.className = 'reference-source';
-  const links = [['source', 'Bike check'], ['frameSpecs', 'Frame specs'], ['weightSource', 'Rider weight']];
+  const links = [['source', pinkbikeArticle(point.source) ? 'Pinkbike article' : 'Bike check'], ['frameSpecs', 'Frame specs'], ['weightSource', 'Rider weight']];
   for (const [field, label] of links) {
     const url = point[field];
     if (!url?.startsWith('https://')) continue;
@@ -257,6 +257,7 @@ function render(valid) {
   });
   renderTable(headings, rows);
   view = { ...result, points: result.plotted };
+  byId('chart-source-hint').hidden = !view.points.some(point => pinkbikeArticle(point.source));
   renderChart(chart, tooltip, view);
   renderLegend(byId('legend'), view.points, fit, user);
 }
@@ -343,7 +344,7 @@ new ResizeObserver(([entry]) => {
 }).observe(byId('plot'));
 
 for (const [mode, file] of Object.entries({ coil: './Data.csv', reach: './Data_Reach.csv' })) {
-  fetch(`${file}?v=20261202`)
+  fetch(`${file}?v=20261202-3`)
     .then(response => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.text();

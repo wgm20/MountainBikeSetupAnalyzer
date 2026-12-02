@@ -1,25 +1,25 @@
 ﻿Name,Height,Discipline,Bike,Reach,Speed_rating,Source,Frame_specs,Notes
-Jackson goldstone,172,DH,V10,452,10
-Laurie Greenland,168,DH,V10,443,10
-Rachel Atherton,170,DH,AM200,460,10
+Jackson goldstone,172,DH,V10,452,10,https://www.pinkbike.com/news/whats-going-on-with-jackson-goldstones-bike-setup.html,,The 2025 article confirms a 452 mm reach and lists a rider height of 170 cm. This reference row records 172 cm.
+Laurie Greenland,168,DH,V10,443,10,https://www.pinkbike.com/news/bike-check-laurie-greenlands-santa-cruz-v10-mullet-race-bike.html,,The bike check gives 435 mm for the medium frame and an extra 8 mm from the headset.
+Rachel Atherton,170,DH,AM200,460,10,https://www.pinkbike.com/news/bike-check-rachel-athertons-atherton-am200-downhill-bike.html,,The bike check confirms the AM.200 and rider height. The reach figure comes from the archived dataset.
 Reece Wilson,178,DH,Session,465,10
 Amaury Pierron,180,DH,DH V5,484,10
 Loris Vergier,178,DH,Session*,482,10
-Ryan Pinkerton,170,DH,GT Fury,480,10
-Gee Atherton,185,Enduro,AM 170,480,10
-Taylor Vernon,170,DH,Prime Rocket,455,10
-Rhys Verner,180,Enduro,Forbidden Druid,460,10
-Katy Curd,162,Enduro,Privateer 141,440,10
-Josh Bryceland,188,Enduro,EBike: Moterra LT,476,10
-Steve Peat,190,Enduro,Ebike: Bullit,495,10
-Jono Jones,182,Enduro,Propain Tyee,480,10
-Sam Hill,175,DH,Dissent Carbon,471,10
-Florencia Espineira,163,Enduro,Orbea Rallon,435,10
-Jack Moir,186,Enduro,YT Capra 29,487,10
-Christian Texttor,183,Enduro,YT Capra 29,467,10
-Kasper Woolley,172,Enduro,YT Capra MX,444,10
-Ben Cathro,199,Enduro,Megatower,495,10
-Tracey Mosley,165,Enduro,Trek Slash,456,10
+Ryan Pinkerton,170,DH,GT Fury,480,10,https://www.pinkbike.com/news/bike-check-ryan-pinkertons-gt-fury.html,,The bike check confirms the large Fury and rider height. The reach figure comes from the archived dataset.
+Gee Atherton,185,Enduro,AM 170,480,10,https://www.pinkbike.com/news/bike-check-gee-athertons-am170.html,,
+Taylor Vernon,170,DH,Prime Rocket,455,10,https://www.pinkbike.com/news/bike-check-taylor-vernons-custom-painted-prime-rocket.html,,The bike check confirms the medium Rocket with MX linkage and the rider height. The reach figure comes from the archived dataset.
+Rhys Verner,180,Enduro,Forbidden Druid,460,10,https://www.pinkbike.com/news/bike-check-rhys-verners-forbidden-druid-enduro-race-build.html,,
+Katy Curd,162,Enduro,Privateer 141,440,10,https://www.pinkbike.com/news/bike-check-katy-curds-prototype-privateer-141.html,,The bike check confirms the rider height and P1 prototype. The reach figure comes from the archived dataset.
+Josh Bryceland,188,Enduro,EBike: Moterra LT,476,10,https://www.pinkbike.com/news/bike-check-josh-brycelands-cannondale-motera-lt-ard-rock-2023.html,https://www.emtbforums.com/bike-finder/Cannondale/Moterra%20Neo%20LT/2023,Pinkbike identifies the large frame. The geometry chart gives its nominal reach.
+Steve Peat,190,Enduro,Ebike: Bullit,495,10,https://www.pinkbike.com/news/bike-check-steve-peats-santa-cruz-bullit-ard-rock-2023.html,https://www.santacruzbicycles.com/pages/product-support/bullit-3-my23,Pinkbike identifies the XL frame. Santa Cruz gives its nominal reach.
+Jono Jones,182,Enduro,Propain Tyee,480,10,https://www.pinkbike.com/news/bike-check-jono-jones-propain-tyee-ard-rock-2023.html,https://bikeinsights.com/bike-geometries/64f8ecc248b2cb001dae6f1f-2023-propain-bicycles-tyee-cf-29-size-l,Pinkbike identifies the large 29-inch build. The geometry chart gives its nominal reach.
+Sam Hill,175,DH,Dissent Carbon,471,10,https://www.pinkbike.com/news/bike-check-sam-hills-nukeproof-dissent-carbon.html,https://www.pinkbike.com/news/first-look-nukeproof-dissent-carbon-2023.html,Estimated from the 465 mm NP2 reach and the +6 mm headset reported in the bike check.
+Florencia Espineira,163,Enduro,Orbea Rallon,435,10,https://www.pinkbike.com/news/bike-check-florencia-espineiras-orbea-rallon.html,https://www.bikeradar.com/news/2022-orbea-rallon,Pinkbike identifies the small Rallon R6 in the low setting. The geometry chart gives its nominal reach.
+Jack Moir,186,Enduro,YT Capra 29,487,10,https://www.pinkbike.com/news/bike-check-comparing-jack-moir-kasper-woolley-and-christian-textors-new-yt-capra-race-bikes.html,https://www.mtb-news.de/news/wp-content/uploads/2023/09/Specification_geo_YT_CAPRA_29_UNCAGED_12.pdf#page=2,Nominal XL 29-inch reach. The bike check confirms his frame size.
+Christian Texttor,183,Enduro,YT Capra 29,467,10,https://www.pinkbike.com/news/bike-check-comparing-jack-moir-kasper-woolley-and-christian-textors-new-yt-capra-race-bikes.html,https://www.mtb-news.de/news/wp-content/uploads/2023/09/Specification_geo_YT_CAPRA_29_UNCAGED_12.pdf#page=2,Nominal L 29-inch reach. The bike check confirms his frame size.
+Kasper Woolley,172,Enduro,YT Capra MX,444,10,https://www.pinkbike.com/news/bike-check-comparing-jack-moir-kasper-woolley-and-christian-textors-new-yt-capra-race-bikes.html,https://www.mtb-news.de/news/neues-yt-capra-core-3-enduro-bike2023/,Nominal M MX reach. The bike check confirms his frame size and mixed wheels.
+Ben Cathro,199,Enduro,Megatower,495,10,https://www.pinkbike.com/u/BenCathro/blog/bike-check-ben-cathros-xl-santacruz-megatower.html,https://www.santacruzbicycles.com/en-nl/pages/product-support/megatower-2-my23,"This row uses the nominal 495 mm XL high-setting reach. Ben's bike check shows the low setting, listed at 492 mm."
+Tracey Mosley,165,Enduro,Trek Slash,456,10,https://www.pinkbike.com/news/bike-check-tracy-moseleys-trek-slash-99.html,https://bikearchive.org/bikes/trek/slash/2022/slash-9-9-xx1-axs-flight-attendant-gen-5-2022-23047,The bike check confirms the medium frame and rider height. The stored reach corresponds to the nominal high geometry setting.
 Ed Masters,182,DH,Pivot Phoenix,467,10
 Bernard Kerr,178,DH,Pivot Phoenix,460,10
 Bill,181,Enduro,Arbr,485,5
