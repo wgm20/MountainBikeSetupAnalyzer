@@ -46,6 +46,7 @@ export function linearFit(points) {
 const COIL_FIELDS = { Discipline: 'discipline', Name: 'name', Stroke: 'stroke', Travel: 'travel', Spring_rate: 'spring', Weight: 'weight', Speed_rating: 'speed' };
 const REACH_FIELDS = { Name: 'name', Height: 'height', Discipline: 'discipline', Bike: 'bike', Reach: 'reach', Speed_rating: 'speed' };
 const TEXT_FIELDS = new Set(['name', 'discipline', 'bike']);
+const SOURCE_FIELDS = { Source: 'source', Frame_specs: 'frameSpecs', Rider_weight_source: 'weightSource', Notes: 'notes' };
 
 function csvLine(line) {
   return Array.from(line.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g), ([, value]) => (
@@ -59,14 +60,21 @@ export function readSetups(csv, kind) {
   const headers = csvLine(header);
   const columns = fields.map(([source, dest]) => [headers.indexOf(source), dest]);
   if (columns.some(([index]) => index < 0)) throw new Error('Missing reference data column');
+  const sourceColumns = Object.entries(SOURCE_FIELDS)
+    .map(([source, dest]) => [headers.indexOf(source), dest])
+    .filter(([index]) => index >= 0);
   return lines.filter(line => line.trim()).map((line, index) => {
     const values = csvLine(line);
-    return Object.fromEntries(columns.map(([column, name]) => {
+    const row = Object.fromEntries(columns.map(([column, name]) => {
       const raw = values[column]?.trim() ?? '';
       if (TEXT_FIELDS.has(name)) return [name, raw];
       const value = Number(raw);
       if (!Number.isFinite(value) || value <= 0) throw new Error(`Invalid reference value at row ${index + 2}`);
       return [name, value];
     }));
+    for (const [column, name] of sourceColumns) {
+      if (values[column]) row[name] = values[column].trim();
+    }
+    return row;
   });
 }

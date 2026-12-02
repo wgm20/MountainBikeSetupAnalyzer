@@ -1,4 +1,4 @@
-﻿Discipline,Name,Stroke,Travel,Spring_rate,Weight,Speed_rating
+﻿Discipline,Name,Stroke,Travel,Spring_rate,Weight,Speed_rating,Source,Frame_specs,Rider_weight_source,Notes
 DH,Matt Radon,76,200,450,72,6
 DH,Matt Dissent,70,190,450,72,6
 DH,Matt Dissent,70,190,500,72,6
@@ -42,3 +42,7 @@ DH,Bill V10.8,75,208,500,78,5
 DH,Laurie Greenland V10.8,75,208,500,75,10
 DH,Rojo Session,72.5,200,400,63,7
 DH,Luca Shaw Sender VDS,75,200,470,80,10
+DH,Alden Pate Crestline RS 181.2,65,202,650,100,10,https://www.pinkbike.com/news/bike-check-alden-pates-crestline-emtb-dh-conversion.html,,,Custom linkage. Pinkbike reports a 65 mm stroke in both shock dimensions it lists.
+DH,Oliver Zwar Orbea Rallon DH,75,200,525,85,10,https://www.pinkbike.com/news/bike-check-oliver-zwars-heavily-customized-orbea-rallon-dh-2026-val-di-sole-dh-world-champs.html,https://www.orbea.com/en-us/rallon-dh,,Val di Sole practice setup. Rear travel and stroke use Orbea's production DH specifications.
+DH,Joe Breeden Nukeproof Dissent,75,200,500,76,10,https://www.pinkbike.com/news/bike-check-joe-breedens-nukeproof-dissent-2026-south-korea-dh-world-cup.html,https://www.nukeproof.com/en_GB/bikes/FRSDICNKP004,https://www.pinkbike.com/news/bike-check-joe-breedens-intense-m279-hp1-prototype-dh-bike.html,Rider weight was reported in 2022. The 2026 article confirms the spring and production frame.
+Enduro,Ella Conolly Cannondale Bad Habit,55,155,350,64.4,10,https://www.pinkbike.com/news/bike-check-ella-connollys-cannondale-bad-habit-2026-loudenvielle-enduro-world-cup.html,https://www.cannondale.com/en-gb/bikes/mountain/enduro/bad-habit/bad-habit-frameset,https://eu.oneupcomponents.com/pages/ella-conolly,Approximate rider weight converted from 142 lb on her sponsor profile. That profile gives a different height from the race report. Stroke uses Cannondale's stock specification.

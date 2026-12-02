@@ -1,4 +1,4 @@
-﻿Name,Height,Discipline,Bike,Reach,Speed_rating
+﻿Name,Height,Discipline,Bike,Reach,Speed_rating,Source,Frame_specs,Notes
 Jackson goldstone,172,DH,V10,452,10
 Laurie Greenland,168,DH,V10,443,10
 Rachel Atherton,170,DH,AM200,460,10
@@ -24,3 +24,15 @@ Ed Masters,182,DH,Pivot Phoenix,467,10
 Bernard Kerr,178,DH,Pivot Phoenix,460,10
 Bill,181,Enduro,Arbr,485,5
 Bill,181,Enduro,Strive:ON,475,5
+Gracey Hemstreet,160,DH,Norco Team DH S1,427.5,10,https://www.pinkbike.com/news/bike-check-gracey-hemstreets-norco-team-dh.html,,Pinkbike reports 425–430 mm. The chart uses the 427.5 mm midpoint.
+Valentina Roa Sánchez,160,DH,Zerode G3 Small,438,10,https://www.pinkbike.com/news/bike-check-valentina-roa-snchezs-ms-racing-zerode-g3.html,https://zerodebikes.com/collections/bikes/products/g3-downhill,Estimated from the 435 mm Short frame and +3 mm headset.
+Raphaela Richter,164,Enduro,Crossworx Dash MLT Mk2,440,10,https://www.pinkbike.com/news/bike-check-raphaela-richters-crossworx-dash-enduro-world-cup-race-bike.html,,
+Ella Conolly,165,Enduro,Cannondale Bad Habit M,455,10,https://www.pinkbike.com/news/bike-check-ella-connollys-cannondale-bad-habit-2026-loudenvielle-enduro-world-cup.html,,Nominal frame reach reported for her race bike.
+Anna Newkirk,166,DH,Frameworks DH S,455,10,https://www.pinkbike.com/news/bike-check-anna-newkirks-frameworks.html,,Pinkbike's estimate with her +10 mm reach headset.
+Luke Wayman,178,DH,Atherton A.200G prototype,475,10,https://www.pinkbike.com/news/bike-check-luke-waymans-atherton-a200g.html,,
+Aaron Gwin,178,DH,Frameworks DH L,482,10,https://www.pinkbike.com/news/bike-check-aaron-gwins-frameworks-dh-lake-placid-dh-world-cup.html,,Estimated from the nominal 485 mm reach and −3 mm headset used at Lake Placid.
+Andi Kolb,185,DH,Santa Cruz V10 XL,491,10,https://www.pinkbike.com/news/bike-check-andi-kolbs-custom-xl-santa-cruz-v10-2026-loudenvielle-dh-world-cup.html,,Shortest headset setting.
+Jack Menzies,185,DH,RAAW Yalla XL,505,10,https://www.pinkbike.com/news/bike-check-canadian-national-champ-jack-menzies-raaw-yalla.html,https://raawmtb.com/en-gb/pages/yalla,Manufacturer's nominal reach for the XL with his neutral headset.
+Oliver Zwar,186,DH,Orbea Rallon DH L,479.3,10,https://www.pinkbike.com/news/bike-check-oliver-zwars-heavily-customized-orbea-rallon-dh-2026-val-di-sole-dh-world-champs.html,,Estimated from the nominal 473.3 mm reach and +6 mm headset.
+Joe Breeden,188,DH,Nukeproof Dissent NP3,495,10,https://www.pinkbike.com/news/bike-check-joe-breedens-nukeproof-dissent-2026-south-korea-dh-world-cup.html,,Pinkbike's approximate reach with his +10 mm headset.
+Alden Pate,198,DH,Custom Crestline RS 181.2 DH,511,10,https://www.pinkbike.com/news/bike-check-alden-pates-crestline-emtb-dh-conversion.html,,Custom frame setup with +6 mm headset cups.

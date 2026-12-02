@@ -118,20 +118,55 @@ function renderMetrics(items) {
   }));
 }
 
+function renderSources(cell, point) {
+  cell.className = 'reference-source';
+  const links = [['source', 'Bike check'], ['frameSpecs', 'Frame specs'], ['weightSource', 'Rider weight']];
+  for (const [field, label] of links) {
+    const url = point[field];
+    if (!url?.startsWith('https://')) continue;
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    link.setAttribute('aria-label', `${label} for ${point.name}`);
+    cell.append(link);
+  }
+  if (point.notes) {
+    const note = document.createElement('p');
+    note.textContent = point.notes;
+    cell.append(note);
+  }
+}
+
 function renderTable(headings, rows) {
   const table = byId('data-table');
   const head = document.createElement('thead');
   const header = head.insertRow();
+  const hasSources = rows.some(({ point }) => point.source || point.frameSpecs || point.weightSource || point.notes);
   for (const title of headings) {
     const cell = document.createElement('th');
     cell.scope = 'col';
     cell.textContent = title;
     header.append(cell);
   }
+  if (hasSources) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.className = 'reference-source';
+    cell.textContent = 'Sources and notes';
+    header.append(cell);
+  }
   const body = document.createElement('tbody');
-  for (const values of rows) {
+  for (const { values, point } of rows) {
     const row = body.insertRow();
-    for (const value of values) row.insertCell().textContent = value;
+    const [name, ...data] = values;
+    const rider = document.createElement('th');
+    rider.scope = 'row';
+    rider.textContent = name;
+    row.append(rider);
+    for (const value of data) row.insertCell().textContent = value;
+    if (hasSources) renderSources(row.insertCell(), point);
   }
   if (!rows.length) {
     const cell = body.insertRow().insertCell();
@@ -151,8 +186,8 @@ function makeView(kind, settings, references, valid) {
   const xLabel = isCoil ? 'Rear wheel travel (mm)' : 'Rider height (cm)';
   const axisUnit = isCoil ? 'mm' : 'cm';
   const yLabel = `${config.key} (${config.unit})`;
-  const decimals = isDrop ? 2 : 0;
-  const detail = (x, y, source) => `${measure(x, axisUnit, 0)} · ${measure(y, config.unit, decimals)}${source ? ` · ${source}` : ''}`;
+  const decimals = y => isDrop ? 2 : kind === 'raw' && !Number.isInteger(y) ? 1 : 0;
+  const detail = (x, y, source) => `${measure(x, axisUnit, 0)} · ${measure(y, config.unit, decimals(y))}${source ? ` · ${source}` : ''}`;
   const points = references.map(reference => {
     const x = isCoil ? reference.travel : reference.height;
     let y = reference.reach;
@@ -227,9 +262,10 @@ function render(valid) {
   const rows = result.points.map(point => {
     const discipline = disciplineName(point.discipline);
     const adjusted = point.y === null ? '—' : format(point.y, kind === 'drop' ? 2 : 0);
-    return isCoil
+    const values = isCoil
       ? [point.name, discipline, point.speed, point.travel, point.stroke, point.weight, point.spring, adjusted]
       : [point.name, point.bike, discipline, point.speed, point.height, point.reach, ...(kind === 'normalised' ? [adjusted] : [])];
+    return { values, point };
   });
   renderTable(headings, rows);
   view = { ...result, points: result.plotted };

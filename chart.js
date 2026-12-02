@@ -27,7 +27,8 @@ export function renderChart(svg, tooltip, view) {
   if (!view) return;
 
   const width = Math.max(240, Math.round(svg.parentElement.clientWidth));
-  const height = width < 460 ? 268 : 298;
+  const compact = width < 460;
+  const height = compact ? 268 : 298;
   const left = 55;
   const right = width - 13;
   const top = 12;
@@ -37,7 +38,7 @@ export function renderChart(svg, tooltip, view) {
   const trend = fit ? [fit.at(fit.min), fit.at(fit.max)] : [];
   if (!markers.length) return;
 
-  const xAxis = axis(markers.map(point => point.x), width < 460 ? 4 : 6, 1, 0);
+  const xAxis = axis(markers.map(point => point.x), compact ? 4 : 6, 1, 0);
   const yAxis = axis([...markers.map(point => point.y), ...trend], 5, yStep, 0);
   const xPos = value => left + (right - left) * (value - xAxis.low) / (xAxis.high - xAxis.low);
   const yPos = value => bottom - (bottom - top) * (value - yAxis.low) / (yAxis.high - yAxis.low);
@@ -74,14 +75,21 @@ export function renderChart(svg, tooltip, view) {
     const x = xPos(point.x);
     const y = yPos(point.y);
     const own = point === user;
-    const radius = own ? 8 : 2 + point.speed * 0.43;
+    const radius = own ? 8 : 2 + point.speed * (compact ? .24 : .33);
     const group = node('g', {
       class: 'chart-point', transform: `translate(${x} ${y})`, tabindex: index ? -1 : 0,
       'aria-label': `${point.name}. ${point.detail}`, role: 'button',
     });
-    const marker = own
-      ? node('path', { d: 'M 0 -8 8 0 0 8 -8 0 Z', fill: COLOURS.user, stroke: '#151e11', 'stroke-width': 1.3 })
-      : node('circle', { r: radius, fill: COLOURS[point.discipline] ?? COLOURS.Enduro, 'fill-opacity': .84, stroke: '#182017' });
+    const style = { fill: COLOURS[point.discipline] ?? COLOURS.Enduro, 'fill-opacity': .76, stroke: '#182017' };
+    const halfSide = radius * .86;
+    let marker;
+    if (own) {
+      marker = node('path', { d: 'M 0 -8 8 0 0 8 -8 0 Z', fill: COLOURS.user, stroke: '#151e11', 'stroke-width': 1.3 });
+    } else if (point.discipline === 'DH') {
+      marker = node('rect', { x: -halfSide, y: -halfSide, width: halfSide * 2, height: halfSide * 2, rx: 1, ...style });
+    } else {
+      marker = node('circle', { r: radius, ...style });
+    }
     group.append(node('circle', { class: 'hit-area', r: Math.max(11, radius + 5) }), node('circle', { class: 'halo', r: radius + 4 }), marker);
 
     const show = () => {

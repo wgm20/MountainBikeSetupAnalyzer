@@ -50,7 +50,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   min-height: 328px;
   overflow: hidden;
   background: linear-gradient(90deg, #141b15 1%, #141b15ed 16%, #141b1580 52%, #141b1510 85%),
-              url("./mtb-hero.webp") center 58% / cover no-repeat #1d2a20;
+              url("./mountain-view.webp") center 57% / cover no-repeat #1d2a20;
 }
 .hero-copy { padding: 38px clamp(22px, 4.7vw, 64px) 42px; }
 .hero .eyebrow { color: var(--lime); font-size: .8125rem; font-weight: 760; letter-spacing: .16em; margin: 0 0 14px; }
@@ -135,16 +135,23 @@ select {
 .legend i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
 .legend i.fit { border-top: 2px dashed currentColor; height: 0; width: 15px; border-radius: 0; }
 .legend i.user { border-radius: 1px; rotate: 45deg; }
+.legend i.DH { border-radius: 1px; }
 .legend, .reference-count, .chart-note { color: var(--muted); font-size: .8125rem; }
 .chart-note { border-top: 1px solid var(--line); padding-top: 9px; margin: 10px 0 0; }
 .reference-table > summary, .methodology > summary { padding: 12px 17px; font-weight: 670; }
 summary::marker { color: var(--faint); }
 .reference-table summary span { color: var(--faint); margin-left: 4px; font-size: .875rem; font-weight: 500; }
 .table-scroll { overflow: auto; max-height: 340px; margin: 0 8px 8px; }
-table { border-collapse: collapse; margin-inline: auto; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
-th, td { text-align: right; border-top: 1px solid var(--line); padding: 7px 9px; white-space: nowrap; }
-th { color: var(--muted); background: var(--surface-raised); }
-th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+table { border-collapse: separate; border-spacing: 0; margin-inline: auto; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; border-bottom: 1px solid var(--line); padding: 7px 9px; white-space: nowrap; vertical-align: top; }
+thead th { position: sticky; top: 0; z-index: 2; color: var(--muted); background: var(--surface-raised); }
+th:first-child { position: sticky; left: 0; text-align: left; }
+thead th:first-child { z-index: 3; }
+tbody th { background: var(--surface); z-index: 1; font-weight: 620; max-width: 10rem; white-space: normal; }
+th:nth-child(2), td:nth-child(2), .reference-source { text-align: left; }
+.reference-source { min-width: 218px; max-width: 300px; white-space: normal; }
+.reference-source a { display: inline-block; color: var(--lime); margin-right: 10px; }
+.reference-source p { margin: 4px 0 0; color: var(--muted); }
 .methodology { margin-top: 22px; scroll-margin-top: 15px; }
 .method-grid { padding: 0 17px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
 .method-grid p { margin: 0; color: var(--muted); }
@@ -164,7 +171,7 @@ th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: l
 @media (max-width: 670px) {
   .work-grid { grid-template-columns: minmax(0, 1fr); }
   .setup, .chart-card { padding-inline: 16px; }
-  .hero { background-position: center, 60% 50%; min-height: 260px; margin-top: 15px; }
+  .hero { background-image: linear-gradient(90deg, #141b15f0, #141b1580 78%, #141b1529), url("./mountain-view.webp"); background-position: center, 59% 50%; min-height: 260px; margin-top: 15px; }
   .hero-copy { padding: 28px 23px; }
   .hero h1 { font-size: clamp(2.75rem, 9.6vw, 4rem); }
   .hero p:last-child { max-width: 26ch; margin-top: 16px; }
