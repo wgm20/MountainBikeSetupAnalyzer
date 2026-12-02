@@ -8,7 +8,7 @@
   <title>MTB Setup Analyzer — Coil spring &amp; frame reach</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23d7fa6d'/%3E%3Cpath d='m8 34 11-16 7 10 6-14 8 20z' fill='%23111510'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css?v=20261202">
-  <script type="module" src="./app.js?v=20261202"></script>
+  <script type="module" src="./app.js?v=20261202-2"></script>
 </head>
 <body>
   <a class="skip" href="#analyzer">Skip to analyzer</a>
@@ -80,7 +80,7 @@
           <section class="panel chart-card" aria-labelledby="chart-title">
             <div class="chart-head">
               <div><h2 id="chart-title">Coil spring rate</h2><p id="chart-description">Reference spring rates adjusted to your weight and leverage.</p></div>
-              <label class="chart-select"><span class="sr-only">Chart metric</span><select id="chart-select"><option value="spring">Spring rate</option><option value="drop">Bottom-out model</option></select></label>
+              <label class="chart-select" id="coil-chart-control"><span class="sr-only">Chart metric</span><select id="chart-select"><option value="spring">Spring rate</option><option value="drop">Bottom-out model</option></select></label>
             </div>
             <p class="alert" id="load-error" hidden></p>
             <div class="plot" id="plot">
@@ -111,7 +111,7 @@
       <div class="method-grid">
         <div><h3>Coil spring rate</h3><p>Wheel rate is the coil rate divided by the square of the average leverage ratio (wheel travel ÷ shock stroke). Reference wheel rates are scaled by sprung mass and converted back to a coil rate for your leverage ratio. Reference bikes are modelled at 17 kg, with 75% of bike mass counted as sprung.</p></div>
         <div><h3>Bottom-out model</h3><p>The original “huck height” calculation converts the energy stored in a linear spring at full stroke into an equivalent fall height, using 55% of sprung mass on the rear wheel. Use it to compare setups in this model. Linkage progression, damping, sag and landing geometry affect actual bottom-out behaviour.</p></div>
-        <div><h3>Frame reach</h3><p>Raw reach shows the recorded measurements. Normalised reach scales each reference by your height divided by that rider’s height. Fit also depends on factors such as stack, arm length and riding style.</p></div>
+        <div><h3>Frame reach</h3><p>The chart compares each recorded frame reach with the rider’s height. Fit also depends on factors such as stack, arm length and riding style.</p></div>
         <div><h3>Reference data</h3><p>Each point is one recorded setup. Larger points indicate higher speed ratings on the original 1–10 scale. The dashed line is a linear fit to the visible references. Open the reference table for article links, frame specifications and assumptions for the new race setups.</p></div>
       </div>
     </details>

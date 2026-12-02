@@ -2,7 +2,7 @@
 
 [Open the MTB Setup Analyzer](https://wgm20.github.io/MountainBikeSetupAnalyzer/)
 
-Compare your mountain bike's coil spring rate and frame reach with recorded enduro and downhill setups. Enter your rider and bike measurements, then filter the references by discipline or rider speed. Choose the bottom-out model to compare theoretical drop heights, or switch between raw and height-normalised reach.
+Compare your mountain bike's coil spring rate and frame reach with recorded enduro and downhill setups. Enter your rider and bike measurements, then filter the references by discipline or rider speed. Choose the bottom-out model to compare theoretical drop heights.
 
 The app runs in your browser. GitHub Pages serves it from the root of the `main` branch, and the reference datasets are in `Data.csv` and `Data_Reach.csv`.
 

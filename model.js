@@ -20,10 +20,6 @@ export function equivalentSpring(reference, rider) {
   return reference.wheelRate * (rider.mass / reference.mass) * rider.leverage ** 2;
 }
 
-export function normalisedReach(reach, referenceHeight, riderHeight) {
-  return reach * riderHeight / referenceHeight;
-}
-
 export function linearFit(points) {
   if (points.length < 2) return null;
   const meanX = points.reduce((sum, point) => sum + point.x, 0) / points.length;

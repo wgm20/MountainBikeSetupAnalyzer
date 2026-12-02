@@ -1,4 +1,4 @@
-import { equivalentSpring, linearFit, normalisedReach, readSetups, suspension } from './model.js?v=20261202';
+import { equivalentSpring, linearFit, readSetups, suspension } from './model.js?v=20261202-2';
 import { renderChart, renderLegend } from './chart.js?v=20261202';
 
 const byId = id => document.getElementById(id);
@@ -6,6 +6,7 @@ const form = byId('setup');
 const chart = byId('chart');
 const tooltip = byId('tooltip');
 const chartSelect = byId('chart-select');
+const coilChartOptions = Array.from(chartSelect.options, option => option.value);
 const modeInputs = [...document.querySelectorAll('input[name="mode"]')];
 const storageKey = 'mtb-setup-analyzer-v1';
 const modeFields = { coil: ['weight', 'bikeWeight', 'travel', 'stroke', 'spring'], reach: ['height', 'reach'] };
@@ -13,10 +14,6 @@ const numberFields = [...modeFields.coil, ...modeFields.reach];
 const selectFields = ['discipline', 'minimum', 'speed'];
 const data = { coil: [], reach: [] };
 const loadState = { coil: 'loading', reach: 'loading' };
-const modes = {
-  coil: { spring: 'Spring rate', drop: 'Bottom-out model' },
-  reach: { raw: 'Raw reach', normalised: 'Normalised reach' },
-};
 const copy = {
   spring: {
     title: 'Coil spring rate', key: 'Adjusted coil rate', unit: 'lb/in', step: 1,
@@ -26,16 +23,12 @@ const copy = {
     title: 'Bottom-out model', key: 'Equivalent drop height', unit: 'm', step: .01,
     description: 'Theoretical fall height from spring energy at full shock stroke.',
   },
-  raw: {
+  reach: {
     title: 'Frame reach', key: 'Frame reach', unit: 'mm', step: 1,
     description: 'Recorded frame reach compared with rider height.',
   },
-  normalised: {
-    title: 'Normalised frame reach', key: 'Normalised reach', unit: 'mm', step: 1,
-    description: 'Reference reach scaled to your rider height.',
-  },
 };
-const defaults = { mode: 'coil', coilChart: 'spring', reachChart: 'raw', name: '' };
+const defaults = { mode: 'coil', coilChart: 'spring', name: '' };
 for (const field of [...numberFields, ...selectFields]) defaults[field] = form.elements.namedItem(field).value;
 
 let state = { ...defaults };
@@ -57,9 +50,8 @@ function restore(values) {
     if (Array.from(select.options).some(option => option.value === values[field])) state[field] = values[field];
   }
   if (typeof values.name === 'string') state.name = values.name.slice(0, 48);
-  if (Object.hasOwn(modes, values.mode)) state.mode = values.mode;
-  if (Object.hasOwn(modes.coil, values.coilChart)) state.coilChart = values.coilChart;
-  if (Object.hasOwn(modes.reach, values.reachChart)) state.reachChart = values.reachChart;
+  if (Object.hasOwn(modeFields, values.mode)) state.mode = values.mode;
+  if (coilChartOptions.includes(values.coilChart)) state.coilChart = values.coilChart;
 }
 
 function applyFields() {
@@ -80,8 +72,8 @@ function setMode(mode) {
   byId('setup-description').textContent = coil
     ? 'Enter your rider and rear suspension details.'
     : 'Compare your frame reach at your height.';
-  chartSelect.replaceChildren(...Object.entries(modes[mode]).map(([key, label]) => new Option(label, key)));
-  chartSelect.value = state[`${mode}Chart`];
+  byId('coil-chart-control').hidden = !coil;
+  chartSelect.value = state.coilChart;
 }
 
 function readInputs() {
@@ -180,13 +172,12 @@ function makeView(kind, settings, references, valid) {
   const { travel, stroke, spring, weight, bikeWeight, height, reach } = settings;
   const isCoil = state.mode === 'coil';
   const isDrop = kind === 'drop';
-  const isNormalised = kind === 'normalised';
   const userSuspension = isCoil && valid ? suspension({ travel, stroke, spring, weight, bikeWeight }) : null;
   const config = copy[kind];
   const xLabel = isCoil ? 'Rear wheel travel (mm)' : 'Rider height (cm)';
   const axisUnit = isCoil ? 'mm' : 'cm';
   const yLabel = `${config.key} (${config.unit})`;
-  const decimals = y => isDrop ? 2 : kind === 'raw' && !Number.isInteger(y) ? 1 : 0;
+  const decimals = y => isDrop ? 2 : !isCoil && !Number.isInteger(y) ? 1 : 0;
   const detail = (x, y, source) => `${measure(x, axisUnit, 0)} · ${measure(y, config.unit, decimals(y))}${source ? ` · ${source}` : ''}`;
   const points = references.map(reference => {
     const x = isCoil ? reference.travel : reference.height;
@@ -194,8 +185,6 @@ function makeView(kind, settings, references, valid) {
     if (isCoil) {
       const refSuspension = suspension(reference);
       y = isDrop ? refSuspension.drop : userSuspension && equivalentSpring(refSuspension, userSuspension);
-    } else if (isNormalised) {
-      y = valid ? normalisedReach(reference.reach, reference.height, height) : null;
     }
     const setup = isCoil ? `${reference.spring} lb/in coil at ${reference.weight} kg` : reference.bike;
     const source = [setup, disciplineName(reference.discipline), `Speed ${reference.speed}/10`].filter(Boolean).join(' · ');
@@ -214,9 +203,9 @@ function makeView(kind, settings, references, valid) {
 
 function render(valid) {
   const { mode, discipline, minimum } = state;
-  const kind = state[`${mode}Chart`];
-  const config = copy[kind];
   const isCoil = mode === 'coil';
+  const kind = isCoil ? state.coilChart : 'reach';
+  const config = copy[kind];
   const references = data[mode].filter(reference => (discipline === 'All' || discipline === reference.discipline) && reference.speed >= Number(minimum));
   const settings = Object.fromEntries(numberFields.map(field => [field, Number(state[field])]));
   const result = makeView(kind, settings, references, valid);
@@ -258,13 +247,12 @@ function render(valid) {
 
   const headings = isCoil
     ? ['Rider / setup', 'Discipline', 'Speed', 'Travel (mm)', 'Stroke (mm)', 'Weight (kg)', 'Coil (lb/in)', yLabel]
-    : ['Rider', 'Bike', 'Discipline', 'Speed', 'Height (cm)', 'Raw reach (mm)', ...(kind === 'normalised' ? [yLabel] : [])];
+    : ['Rider', 'Bike', 'Discipline', 'Speed', 'Height (cm)', 'Reach (mm)'];
   const rows = result.points.map(point => {
     const discipline = disciplineName(point.discipline);
-    const adjusted = point.y === null ? '—' : format(point.y, kind === 'drop' ? 2 : 0);
     const values = isCoil
-      ? [point.name, discipline, point.speed, point.travel, point.stroke, point.weight, point.spring, adjusted]
-      : [point.name, point.bike, discipline, point.speed, point.height, point.reach, ...(kind === 'normalised' ? [adjusted] : [])];
+      ? [point.name, discipline, point.speed, point.travel, point.stroke, point.weight, point.spring, point.y === null ? '—' : format(point.y, kind === 'drop' ? 2 : 0)]
+      : [point.name, point.bike, discipline, point.speed, point.height, point.reach];
     return { values, point };
   });
   renderTable(headings, rows);
@@ -324,7 +312,7 @@ for (const input of modeInputs) input.addEventListener('change', () => {
   update();
 });
 chartSelect.addEventListener('change', () => {
-  state[`${state.mode}Chart`] = chartSelect.value;
+  state.coilChart = chartSelect.value;
   update();
 });
 byId('reset').addEventListener('click', () => {
